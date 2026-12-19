@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 14" shape-rendering="crispEdges">
+<style>.blue{fill:#3d8bff}.dark{fill:#1f4fb8}.light{fill:#8cbcff}.white{fill:#eef3fc}</style>
+<g transform="translate(0 0) scale(1)">
+<path class="light" d="M7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM5 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1z"/>
+<path class="blue" d="M7 1h2v1h-2zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h2v1h-2zM5 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM1 7h4v1h-4zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h3v1h-3zM8 8h1v1h-1zM10 8h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM8 11h2v1h-2z"/>
+<path class="dark" d="M1 8h4v1h-4zM12 8h3v1h-3z"/></g>
+</svg>

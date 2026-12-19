@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="36" viewBox="0 0 93 36" role="img">
+  <title>Nginx</title>
+  <desc>Icon adapted from https://github.com/simple-icons/simple-icons/blob/15.19.0/icons/nginx.svg</desc>
+  <style>
+    .frame { fill: #305596 } .panel { fill: #0c1631 } .mark { fill: #39d16a } text { fill: #e6edf7 }
+    @media (prefers-color-scheme: light) {
+      .frame { fill: #a9c1ec } .panel { fill: #eef3fc } .mark { fill: #008333 } text { fill: #0b1530 }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <path class="frame" d="M4 0H89v4h4v28h-4v4H4v-4H0V4h4z"/>
+    <path class="panel" d="M6 2H87v4h4v23h-4v4H6v-4H2V6h4z"/>
+  </g>
+  <path class="mark" transform="translate(10 8) scale(.833333)" d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"/>
+  <text x="38" y="23" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600">Nginx</text>
+</svg>

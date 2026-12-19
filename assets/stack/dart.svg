@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="36" viewBox="0 0 84 36" role="img">
+  <title>Dart</title>
+  <desc>Icon adapted from https://github.com/simple-icons/simple-icons/blob/15.19.0/icons/dart.svg</desc>
+  <style>
+    .frame { fill: #305596 } .panel { fill: #0c1631 } .mark { fill: #42b1ff } text { fill: #e6edf7 }
+    @media (prefers-color-scheme: light) {
+      .frame { fill: #a9c1ec } .panel { fill: #eef3fc } .mark { fill: #0175c2 } text { fill: #0b1530 }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <path class="frame" d="M4 0H80v4h4v28h-4v4H4v-4H0V4h4z"/>
+    <path class="panel" d="M6 2H78v4h4v23h-4v4H6v-4H2V6h4z"/>
+  </g>
+  <path class="mark" transform="translate(10 8) scale(.833333)" d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z"/>
+  <text x="38" y="23" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600">Dart</text>
+</svg>

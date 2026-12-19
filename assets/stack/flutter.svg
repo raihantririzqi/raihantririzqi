@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="111" height="36" viewBox="0 0 111 36" role="img">
+  <title>Flutter</title>
+  <desc>Icon adapted from https://github.com/simple-icons/simple-icons/blob/15.19.0/icons/flutter.svg</desc>
+  <style>
+    .frame { fill: #305596 } .panel { fill: #0c1631 } .mark { fill: #55bbfb } text { fill: #e6edf7 }
+    @media (prefers-color-scheme: light) {
+      .frame { fill: #a9c1ec } .panel { fill: #eef3fc } .mark { fill: #02569b } text { fill: #0b1530 }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <path class="frame" d="M4 0H107v4h4v28h-4v4H4v-4H0V4h4z"/>
+    <path class="panel" d="M6 2H105v4h4v23h-4v4H6v-4H2V6h4z"/>
+  </g>
+  <path class="mark" transform="translate(10 8) scale(.833333)" d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/>
+  <text x="38" y="23" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600">Flutter</text>
+</svg>

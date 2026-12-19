@@ -1,3 +1,4 @@
+import itertools
 import json
 import unittest
 from datetime import date, timedelta
@@ -50,6 +51,23 @@ class ProfileTests(unittest.TestCase):
         ):
             self.assertEqual(profile.language_bytes(), {"Go": 42})
 
+    def test_entrance_is_staggered_once_in_both_layouts(self):
+        start = date(2025, 12, 14)
+        days = [(start + timedelta(days=i), 2, 2) for i in range(368)]
+        for mobile in (False, True):
+            root = ET.fromstring(profile.render(days, {"Go": 1}, mobile))
+            css = root.findtext("{*}style")
+            self.assertIn("prefers-reduced-motion: no-preference", css)
+            self.assertNotIn("infinite", css)
+            self.assertEqual(len(root.findall("./{*}g[@class='bar']")), 6)
+            weeks = root.findall("./{*}g[@class='light']")[-53:]
+            self.assertEqual([len(week) for week in weeks], [7] * 52 + [4])
+            delays = [
+                int(week.get("style").removeprefix("--delay:").removesuffix("ms"))
+                for week in weeks
+            ]
+            self.assertTrue(all(a < b for a, b in itertools.pairwise(delays)))
+
     def test_both_layouts_escape_language_names_and_include_all_days(self):
         start = date(2025, 12, 14)
         days = [(start + timedelta(days=i), 2, 2) for i in range(371)]
@@ -62,7 +80,7 @@ class ProfileTests(unittest.TestCase):
                 sum(
                     r.get("width") == ("6" if mobile else "10")
                     and r.get("fill") == profile.LEVELS[2]
-                    for r in root.findall("{*}rect")
+                    for r in root.findall(".//{*}rect")
                 ),
                 371,
             )

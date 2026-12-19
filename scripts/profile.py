@@ -22,6 +22,37 @@ COLORS = ["#378aff", "#79d8ff", "#a794ff", "#3662c0", "#48c6b2", "#435779"]
 LOGOS = ["nextdotjs", "typescript", "go", "flutter", "dart", "docker", "linux", "git"]
 
 
+# The base SVG is fully visible when motion is disabled or CSS is unavailable.
+ENTRANCE = """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 360ms cubic-bezier(.2,.8,.3,1) var(--delay) backwards }
+  .bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: grow 520ms steps(14,end) var(--delay) backwards;
+  }
+  .light { animation: illuminate 280ms ease-out var(--delay) backwards }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+  @keyframes grow {
+    from { transform: scaleY(0) }
+    to { transform: scaleY(1) }
+  }
+  @keyframes illuminate {
+    from { opacity: .14 }
+    40% { opacity: 1; filter: brightness(1.6) }
+    to { opacity: 1; filter: brightness(1) }
+  }
+}
+</style>"""
+
+
+def reveal(content, effect, delay_ms):
+    return f'<g class="{effect}" style="--delay:{delay_ms}ms">{content}</g>'
+
+
 def fetch(url):
     headers = {"User-Agent": "raihantririzqi-profile", "Accept-Language": "en"}
     token = os.getenv("GITHUB_TOKEN")
@@ -170,11 +201,15 @@ def stats(x, y, days):
         cx = x + 34 + 68 * i
         height = round(110 * count / peak)
         parts.append(label(cx, y + 166, month.strftime("%b"), 15, MUTED, "middle"))
-        parts.append(label(cx, y + 132 - height, count, 16, TEXT, "middle", 700))
+        delay = 320 + 65 * i
+        value = label(cx, y + 132 - height, count, 16, TEXT, "middle", 700)
+        parts.append(reveal(value, "rise", delay + 390))
+        segments = []
         for offset in range(0, height, 8):
             h = min(height - offset, 6)
             color = "#88d6ff" if i == 5 else LEVELS[1 + offset // 38]
-            parts.append(rect(cx - 21, y + 142 - offset - h, 42, h, color))
+            segments.append(rect(cx - 21, y + 142 - offset - h, 42, h, color))
+        parts.append(reveal("".join(segments), "bar", delay))
     return "".join(parts)
 
 
@@ -183,7 +218,7 @@ def language_chart(x, y, languages):
         heading(x, y, "Languages"),
         label(x + 408, y, "Public code bytes", 14, MUTED, "end"),
     ]
-    cell = 0
+    cells = []
     for i, (name, pct, blocks) in enumerate(shares(languages)):
         cy = y + 40 + 25 * i
         color = COLORS[i]
@@ -193,10 +228,11 @@ def language_chart(x, y, languages):
             label(x + 408, cy, f"{pct:.1f}%", 15, MUTED, "end"),
         ]
         for _ in range(blocks):
-            parts.append(
-                rect(x + (cell % 10) * 14, y + 28 + (cell // 10) * 14, 12, 12, color)
-            )
-            cell += 1
+            row, col = divmod(len(cells), 10)
+            cells.append(rect(x + col * 14, y + 28 + row * 14, 12, 12, color))
+    for row in range(10):
+        strip = "".join(cells[row * 10 : (row + 1) * 10])
+        parts.append(reveal(strip, "light", 480 + row * 65))
     return "".join(parts)
 
 
@@ -220,13 +256,16 @@ def calendar(x, y, days, mobile):
     for row, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         parts.append(label(x, y + 53 + row * step, name, 12 if mobile else 14, MUTED))
     last = -6
+    weeks = []
     for day, _, level in days:
         col = (day - start).days // 7
         cx = left + col * step
         if day.day == 1 and col - last >= (6 if mobile else 3) and col <= 49:
             parts.append(label(cx, y + 33, day.strftime("%b"), 13, MUTED))
             last = col
-        parts.append(
+        if col == len(weeks):
+            weeks.append([])
+        weeks[col].append(
             rect(
                 cx,
                 y + 44 + (day.weekday() + 1) % 7 * step,
@@ -235,6 +274,8 @@ def calendar(x, y, days, mobile):
                 LEVELS[level],
             )
         )
+    for col, week in enumerate(weeks):
+        parts.append(reveal("".join(week), "light", 790 + col * 18))
     for i, (value, name) in enumerate(
         [
             (f"{total:,}", "Contributions"),
@@ -266,11 +307,13 @@ def render(days, languages, mobile=False):
             f'width="{width}" height="{height}" font-family="ui-monospace,Menlo,Consolas,monospace">'
         ),
         "<title>Tech stack and GitHub activity for Raihan Tri Rizqi Wibowo</title>",
+        ENTRANCE,
         rect(0, 0, width, height, "#070b16"),
     ]
     for i, slug in enumerate(LOGOS):
         x = round(margin + (i % columns + 0.5) * (width - 2 * margin) / columns)
-        parts.append(logo(slug, x, 27 + i // columns * 87))
+        icon = logo(slug, x, 27 + i // columns * 87)
+        parts.append(reveal(icon, "rise", i * 55))
     for y in [195, 430, 665] if mobile else [112, 350]:
         parts.append(
             f'<path d="M{margin} {y}H{width - margin}" stroke="#28477b" stroke-dasharray="5 6"/>'

@@ -51,6 +51,19 @@ class ProfileTests(unittest.TestCase):
         ):
             self.assertEqual(profile.language_bytes(), {"Go": 42})
 
+    def test_featured_languages_fit_above_the_charts(self):
+        start = date(2025, 12, 14)
+        days = [(start + timedelta(days=i), 1, 1) for i in range(371)]
+        for mobile in (False, True):
+            root = ET.fromstring(profile.render(days, {"Go": 1}, mobile))
+            labels = root.findall("./{*}g[@class='rise']/{*}g/{*}text")
+            self.assertEqual(len(labels), len(profile.LOGOS))
+            self.assertTrue({"Rust", "Python"}.issubset({t.text for t in labels}))
+            self.assertEqual(len({t.get("y") for t in labels}), 2 if mobile else 1)
+            self.assertTrue(
+                all(int(t.get("y")) < (195 if mobile else 112) for t in labels)
+            )
+
     def test_entrance_is_staggered_once_in_both_layouts(self):
         start = date(2025, 12, 14)
         days = [(start + timedelta(days=i), 2, 2) for i in range(368)]

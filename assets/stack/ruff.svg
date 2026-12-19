@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="36" viewBox="0 0 84 36" role="img">
+  <title>Ruff</title>
+  <desc>Icon adapted from https://github.com/simple-icons/simple-icons/blob/15.19.0/icons/ruff.svg</desc>
+  <style>
+    .frame { fill: #305596 } .panel { fill: #0c1631 } .mark { fill: #d7ff64 } text { fill: #e6edf7 }
+    @media (prefers-color-scheme: light) {
+      .frame { fill: #a9c1ec } .panel { fill: #eef3fc } .mark { fill: #526f0a } text { fill: #0b1530 }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <path class="frame" d="M4 0H80v4h4v28h-4v4H4v-4H0V4h4z"/>
+    <path class="panel" d="M6 2H78v4h4v23h-4v4H6v-4H2V6h4z"/>
+  </g>
+  <path class="mark" transform="translate(10 8) scale(.833333)" d="M3 0C1.338 0 0 1.338 0 3v18c0 1.662 1.338 3 3 3h18c1.662 0 3-1.338 3-3V3c0-1.662-1.338-3-3-3Zm4.2 7.2h8.641c.53 0 .959.43.959.959v3.266c0 .53-.43.959-.959.959h-.961v.768h1.92V16.8h-4.416v-2.88h-.768v2.88H7.2Zm3.648 3.648v.768h2.304v-.768z"/>
+  <text x="38" y="23" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600">Ruff</text>
+</svg>

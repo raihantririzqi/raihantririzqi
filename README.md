@@ -14,12 +14,21 @@ I build billing and network monitoring tools at **PT. Tunas Link Indonesia** whi
 </picture>
 
 <details>
-<summary>Explore all 16 technologies</summary>
+<summary>Explore all 23 technologies</summary>
 
 **Web & backend**<br>
 <img src="./assets/stack/nextdotjs.svg" height="36" alt="Next.js" />
 <img src="./assets/stack/typescript.svg" height="36" alt="TypeScript" />
 <img src="./assets/stack/go.svg" height="36" alt="Go" />
+
+**Telcora · Languages and development tools**<br>
+<img src="./assets/stack/python.svg" height="36" alt="Python" />
+<img src="./assets/stack/rust.svg" height="36" alt="Rust" />
+<img src="./assets/stack/uv.svg" height="36" alt="uv" />
+<img src="./assets/stack/pytest.svg" height="36" alt="pytest" />
+<img src="./assets/stack/ruff.svg" height="36" alt="Ruff" />
+<img src="./assets/stack/precommit.svg" height="36" alt="pre-commit" />
+<img src="./assets/stack/githubactions.svg" height="36" alt="GitHub Actions" />
 
 **Mobile**<br>
 <img src="./assets/stack/flutter.svg" height="36" alt="Flutter" />
@@ -72,9 +81,9 @@ The charts refresh daily. The last bar shows the current month so far. Language 
 
 I led the technical team for Informatika 2025. For PPLK ITERA 2026, I built the scoring logic that turns group activities into a live leaderboard.
 
-**[Telcora ↗](https://github.com/raihantririzqi/telcora) · Personal project** &nbsp; `Python` `Rust`
+**[Telcora ↗](https://github.com/raihantririzqi/telcora) · Personal project** &nbsp; `Python 3.12` `Rust`
 
-I'm learning how to predict customer churn in a [100-day project](https://github.com/raihantririzqi/telcora/blob/main/docs/roadmap.md). The first Python exercises cover subscription filtering and billing. I plan to train the model in Python and serve it with Rust.
+I'm learning how to predict customer churn in a [100-day project](https://github.com/raihantririzqi/telcora/blob/main/docs/roadmap.md). My Python exercises filter subscriptions and calculate bills. Cargo builds the Rust executable and runs its startup test. GitHub Actions runs both test suites, Ruff, rustfmt and Clippy on every push to `main`. I plan to train the model in Python and serve it with Rust.
 
 ## <img src="./assets/trophy.svg" width="24" alt="" /> Awards & certificates
 

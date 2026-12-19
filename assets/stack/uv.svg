@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="66" height="36" viewBox="0 0 66 36" role="img">
+  <title>uv</title>
+  <desc>Icon adapted from https://github.com/simple-icons/simple-icons/blob/15.19.0/icons/uv.svg</desc>
+  <style>
+    .frame { fill: #305596 } .panel { fill: #0c1631 } .mark { fill: #ec8ff7 } text { fill: #e6edf7 }
+    @media (prefers-color-scheme: light) {
+      .frame { fill: #a9c1ec } .panel { fill: #eef3fc } .mark { fill: #9d2da6 } text { fill: #0b1530 }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <path class="frame" d="M4 0H62v4h4v28h-4v4H4v-4H0V4h4z"/>
+    <path class="panel" d="M6 2H60v4h4v23h-4v4H6v-4H2V6h4z"/>
+  </g>
+  <path class="mark" transform="translate(10 8) scale(.833333)" d="m0 .1058.0504 11.9496.0403 9.5597c.0055 1.3199 1.08 2.3854 2.4 2.3798l9.5596-.0403 5.9749-.0252.6075-.0026c1.316-.0056 2.3799-1.0963 2.3799-2.4123h1.0946v2.3894L24 23.9042 23.8992.005 12.9056.0513l.0463 9.5245v5.9637h-1.9583L11.04 9.584 10.9936.0594Z"/>
+  <text x="38" y="23" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600">uv</text>
+</svg>

@@ -19,7 +19,18 @@ TEXT = "#e6edf7"
 MUTED = "#a3b9d9"
 LEVELS = ["#142344", "#183e7e", "#1c65cc", "#3996ff", "#9cdaff"]
 COLORS = ["#378aff", "#79d8ff", "#a794ff", "#3662c0", "#48c6b2", "#435779"]
-LOGOS = ["nextdotjs", "typescript", "go", "flutter", "dart", "docker", "linux", "git"]
+LOGOS = [
+    "nextdotjs",
+    "typescript",
+    "go",
+    "python",
+    "rust",
+    "flutter",
+    "dart",
+    "docker",
+    "linux",
+    "git",
+]
 
 
 # The base SVG is fully visible when motion is disabled or CSS is unavailable.
@@ -182,7 +193,7 @@ def logo(slug, x, y):
     return (
         f"<g><desc>{escape(svg.findtext('{*}desc'))}</desc>"
         f'<path transform="translate({x - 18} {y}) scale(1.5)" fill="{color}" d="{path}"/>'
-        + label(x, y + 60, svg.findtext("{*}title"), 15, anchor="middle")
+        + label(x, y + 60, svg.findtext("{*}title"), 14, anchor="middle")
         + "</g>"
     )
 
@@ -300,7 +311,8 @@ def calendar(x, y, days, mobile):
 
 def render(days, languages, mobile=False):
     width, height = (456, 880) if mobile else (960, 552)
-    margin, columns = (24, 4) if mobile else (38, 8)
+    margin = 24 if mobile else 38
+    columns = (len(LOGOS) + 1) // 2 if mobile else len(LOGOS)
     parts = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
